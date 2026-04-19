@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halı Yıkama V3 — 8 Renk Paleti Önerisi</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0F172A; color: #E2E8F0; font-family: 'Inter', sans-serif; padding: 48px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .palette-wrap { margin-bottom: 72px; }
+  .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 6px; }
+  .section-desc { font-size: 14px; color: #94A3B8; margin-bottom: 20px; line-height: 1.6; }
+  .color-chips { display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+  .color-chip { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .color-chip .swatch { width: 48px; height: 48px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.08); }
+  .color-chip .hex { font-size: 10px; color: #94A3B8; font-weight: 500; }
+  .color-chip .label { font-size: 9px; color: #64748B; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .demo { background: #fff; border-radius: 20px; box-shadow: 0 25px 60px rgba(0,0,0,0.4); overflow: hidden; position: relative; }
+
+  /* Shared mockup classes */
+  .cs-navbar { padding: 0 0 0 40px; display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .cs-logo { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .cs-nav-mid { display: flex; gap: 24px; }
+  .cs-nav-mid a { font-size: 13px; font-weight: 500; color: #64748B; text-decoration: none; }
+  .cs-nav-cta { display: flex; align-items: center; justify-content: center; height: 100%; padding: 0 32px; color: #fff; font-size: 13px; font-weight: 600; }
+  .cs-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 380px; }
+  .cs-hero-left { padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; }
+  .cs-hero-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 14px; }
+  .cs-hero-left h1 { font-size: 40px; font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; }
+  .cs-hero-desc { font-size: 15px; color: #64748B; margin-top: 16px; line-height: 1.7; }
+  .cs-hero-btns { display: flex; gap: 12px; margin-top: 28px; }
+  .cs-btn { padding: 14px 32px; border-radius: 12px; font-size: 14px; font-weight: 700; border: none; cursor: pointer; }
+  .cs-btn-outline { background: #fff; border: 1.5px solid #E2E8F0; }
+  .cs-hero-metrics { display: flex; gap: 28px; margin-top: 36px; padding-top: 28px; border-top: 1px solid #E2E8F0; }
+  .cs-metric .m-num { font-size: 28px; font-weight: 800; }
+  .cs-metric .m-label { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+  .cs-hero-right { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .cs-hero-badge { position: absolute; bottom: 32px; left: 32px; backdrop-filter: blur(12px); border-radius: 16px; padding: 20px 24px; }
+  .cs-badge-num { font-size: 28px; font-weight: 800; }
+  .cs-badge-text { font-size: 11px; opacity: 0.8; }
+  .cs-marquee { padding: 14px 0; overflow: hidden; white-space: nowrap; }
+  .cs-marquee-inner { display: inline-block; animation: cmarquee 18s linear infinite; }
+  .cs-marquee-inner span { font-size: 13px; font-weight: 600; margin-right: 40px; letter-spacing: 0.05em; }
+  @keyframes cmarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .cs-services { display: grid; grid-template-columns: 1fr 1fr; }
+  .cs-services-left { padding: 48px; display: flex; flex-direction: column; justify-content: center; }
+  .cs-services-left h2 { font-size: 32px; font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -0.02em; }
+  .cs-services-left p { font-size: 14px; margin-top: 14px; line-height: 1.7; }
+  .cs-services-right { background: #fff; padding: 16px 24px; }
+  .cs-service-item { padding: 20px; border-bottom: 1px solid #F1F5F9; display: flex; gap: 16px; align-items: center; }
+  .cs-service-item:last-child { border-bottom: none; }
+  .cs-si-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .cs-si-info h3 { font-size: 15px; font-weight: 700; color: #0F172A; }
+  .cs-si-info p { font-size: 12px; color: #94A3B8; margin-top: 2px; }
+  .cs-cta-split { display: grid; grid-template-columns: 1fr 1fr; }
+  .cs-cta-left { padding: 40px 48px; display: flex; flex-direction: column; justify-content: center; }
+  .cs-cta-left h2 { font-size: 24px; font-weight: 800; color: #fff; }
+  .cs-cta-left p { font-size: 13px; margin-top: 8px; }
+  .cs-cta-right { padding: 40px; display: flex; align-items: center; justify-content: center; }
+  .cs-cta-phone { font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+  .cs-floating { position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .cs-float-btn { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+  .cs-footer { padding: 20px 40px; display: flex; justify-content: space-between; font-size: 11px; color: #94A3B8; border-top: 1px solid #F1F5F9; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div style="text-align: center; margin-bottom: 64px;">
+    <h1 style="font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -0.03em;">Halı Yıkama V3 — 8 Renk Paleti Önerisi</h1>
+    <p style="color: #64748B; margin-top: 8px; font-size: 14px;">ÖzBulut Halı Yıkama için 8 farklı renk paleti — navbar, hero, hizmetler, CTA ve floating butonlar dahil</p>
+  </div>
+
+  <!-- ===================== PALETTE 1: Temiz Okyanus ===================== -->
+  <div class="palette-wrap">
+    <div class="section-title" style="color: #17C3B2;">01 — Temiz Okyanus (Clean Ocean)</div>
+    <div class="section-desc">Derin okyanus mavisi + canlı cyan. Güven ve tazelik hissi. Su temalı temizlik markası için ideal.</div>
+    <div class="color-chips">
+      <div class="color-chip"><div class="swatch" style="background:#1A5276;"></div><div class="hex">#1A5276</div><div class="label">Primary</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#2E86C1;"></div><div class="hex">#2E86C1</div><div class="label">Primary Light</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#17C3B2;"></div><div class="hex">#17C3B2</div><div class="label">Accent</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#12977A;"></div><div class="hex">#12977A</div><div class="label">Accent Dim</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#0B2540;"></div><div class="hex">#0B2540</div><div class="label">Dark</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#EAF4FB; border-color: rgba(0,0,0,0.1);"></div><div class="hex">#EAF4FB</div><div class="label">Surface</div></div>
+    </div>
+    <div class="demo">
+      <!-- Navbar -->
+      <div class="cs-navbar" style="background:#fff;">
+        <div class="cs-logo" style="color:#1A5276;">ÖzBulut Halı Yıkama</div>
+        <div class="cs-nav-mid">
+          <a href="#">Ana Sayfa</a><a href="#">Hizmetler</a><a href="#">Hakkımızda</a><a href="#">İletişim</a>
+        </div>
+        <div class="cs-nav-cta" style="background:#1A5276;">Ücretsiz Teklif Al</div>
+      </div>
+      <!-- Hero -->
+      <div class="cs-hero">
+        <div class="cs-hero-left" style="background:#EAF4FB;">
+          <div class="cs-hero-tag" style="color:#17C3B2;">Profesyonel Halı Yıkama</div>
+          <h1 style="color:#0B2540;">Halılarınız İçin<br>Kusursuz Temizlik</h1>
+          <div class="cs-hero-desc">Uzman ekibimiz ve özel ekipmanlarımızla halılarınızı fabrika çıkışı gibi tertemiz yapıyoruz.</div>
+          <div class="cs-hero-btns">
+            <div class="cs-btn" style="background:#17C3B2; color:#fff;">Hemen Ara</div>
+            <div class="cs-btn cs-btn-outline">Fiyat Öğren</div>
+          </div>
+          <div class="cs-hero-metrics">
+            <div class="cs-metric"><div class="m-num" style="color:#1A5276;">15K+</div><div class="m-label">Mutlu Müşteri</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#1A5276;">4.9</div><div class="m-label">Google Puan</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#1A5276;">12</div><div class="m-label">Yıllık Deneyim</div></div>
+          </div>
+        </div>
+        <div class="cs-hero-right" style="background: linear-gradient(135deg, #2E86C1, #1A5276);">
+          <div style="color:#fff; font-size:80px; opacity:0.15; font-weight:900;">CLEAN</div>
+          <div class="cs-hero-badge" style="background: rgba(23,195,178,0.2); color:#fff;">
+            <div class="cs-badge-num">%100</div>
+            <div class="cs-badge-text">Müşteri Memnuniyeti</div>
+          </div>
+        </div>
+      </div>
+      <!-- Marquee -->
+      <div class="cs-marquee" style="background:#0B2540;">
+        <div class="cs-marquee-inner">
+          <span style="color:#17C3B2;">Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis ◆ Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis</span>
+        </div>
+      </div>
+      <!-- Services -->
+      <div class="cs-services">
+        <div class="cs-services-left" style="background:#1A5276;">
+          <h2>Profesyonel<br>Hizmetlerimiz</h2>
+          <p style="color: rgba(255,255,255,0.7);">En son teknoloji ekipmanlar ve çevreci deterjanlarla halılarınıza yeni hayat veriyoruz.</p>
+        </div>
+        <div class="cs-services-right">
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(23,195,178,0.12); color:#12977A;"><span class="material-symbols-outlined">local_laundry_service</span></div>
+            <div class="cs-si-info"><h3>Halı Yıkama</h3><p>Derin temizlik teknolojisi</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(23,195,178,0.12); color:#12977A;"><span class="material-symbols-outlined">weekend</span></div>
+            <div class="cs-si-info"><h3>Koltuk Yıkama</h3><p>Yerinde kuru temizleme</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(23,195,178,0.12); color:#12977A;"><span class="material-symbols-outlined">curtains</span></div>
+            <div class="cs-si-info"><h3>Perde Yıkama</h3><p>Hassas kumaş bakımı</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(23,195,178,0.12); color:#12977A;"><span class="material-symbols-outlined">dry_cleaning</span></div>
+            <div class="cs-si-info"><h3>Yorgan Yıkama</h3><p>Antibakteriyel işlem</p></div>
+          </div>
+        </div>
+      </div>
+      <!-- CTA -->
+      <div class="cs-cta-split">
+        <div class="cs-cta-left" style="background:#0B2540;">
+          <h2>Hemen Arayın, Ücretsiz Keşif</h2>
+          <p style="color: rgba(255,255,255,0.6);">Halılarınızı yerinden alıp tertemiz teslim ediyoruz.</p>
+        </div>
+        <div class="cs-cta-right" style="background:#17C3B2;">
+          <div class="cs-cta-phone">0312 999 00 00</div>
+        </div>
+      </div>
+      <!-- Floating -->
+      <div class="cs-floating">
+        <div class="cs-float-btn" style="background:#22C55E;"><span class="material-symbols-outlined">phone</span></div>
+        <div class="cs-float-btn" style="background:#25D366;"><span class="material-symbols-outlined">chat</span></div>
+        <div class="cs-float-btn" style="background:#1A5276;"><span class="material-symbols-outlined">arrow_upward</span></div>
+      </div>
+      <!-- Footer -->
+      <div class="cs-footer">
+        <span>© 2026 ÖzBulut Halı Yıkama. Tüm hakları saklıdır.</span>
+        <span>KVKK &nbsp;|&nbsp; Gizlilik Politikası</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PALETTE 2: Bahar Esintisi ===================== -->
+  <div class="palette-wrap">
+    <div class="section-title" style="color: #95D524;">02 — Bahar Esintisi (Spring Breeze)</div>
+    <div class="section-desc">Orman yeşili + enerjik lime. Eko-temizlik ve doğallık mesajı. Organik deterjan kullanan markalar için.</div>
+    <div class="color-chips">
+      <div class="color-chip"><div class="swatch" style="background:#2D6A4F;"></div><div class="hex">#2D6A4F</div><div class="label">Primary</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#52B788;"></div><div class="hex">#52B788</div><div class="label">Primary Light</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#95D524;"></div><div class="hex">#95D524</div><div class="label">Accent</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#6FA01C;"></div><div class="hex">#6FA01C</div><div class="label">Accent Dim</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#1B3C2E;"></div><div class="hex">#1B3C2E</div><div class="label">Dark</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#ECFDF5; border-color: rgba(0,0,0,0.1);"></div><div class="hex">#ECFDF5</div><div class="label">Surface</div></div>
+    </div>
+    <div class="demo">
+      <div class="cs-navbar" style="background:#fff;">
+        <div class="cs-logo" style="color:#2D6A4F;">ÖzBulut Halı Yıkama</div>
+        <div class="cs-nav-mid">
+          <a href="#">Ana Sayfa</a><a href="#">Hizmetler</a><a href="#">Hakkımızda</a><a href="#">İletişim</a>
+        </div>
+        <div class="cs-nav-cta" style="background:#2D6A4F;">Ücretsiz Teklif Al</div>
+      </div>
+      <div class="cs-hero">
+        <div class="cs-hero-left" style="background:#ECFDF5;">
+          <div class="cs-hero-tag" style="color:#95D524;">Profesyonel Halı Yıkama</div>
+          <h1 style="color:#1B3C2E;">Halılarınız İçin<br>Kusursuz Temizlik</h1>
+          <div class="cs-hero-desc">Uzman ekibimiz ve özel ekipmanlarımızla halılarınızı fabrika çıkışı gibi tertemiz yapıyoruz.</div>
+          <div class="cs-hero-btns">
+            <div class="cs-btn" style="background:#95D524; color:#fff;">Hemen Ara</div>
+            <div class="cs-btn cs-btn-outline">Fiyat Öğren</div>
+          </div>
+          <div class="cs-hero-metrics">
+            <div class="cs-metric"><div class="m-num" style="color:#2D6A4F;">15K+</div><div class="m-label">Mutlu Müşteri</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#2D6A4F;">4.9</div><div class="m-label">Google Puan</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#2D6A4F;">12</div><div class="m-label">Yıllık Deneyim</div></div>
+          </div>
+        </div>
+        <div class="cs-hero-right" style="background: linear-gradient(135deg, #52B788, #2D6A4F);">
+          <div style="color:#fff; font-size:80px; opacity:0.15; font-weight:900;">CLEAN</div>
+          <div class="cs-hero-badge" style="background: rgba(149,213,36,0.2); color:#fff;">
+            <div class="cs-badge-num">%100</div>
+            <div class="cs-badge-text">Müşteri Memnuniyeti</div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-marquee" style="background:#1B3C2E;">
+        <div class="cs-marquee-inner">
+          <span style="color:#95D524;">Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis ◆ Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis</span>
+        </div>
+      </div>
+      <div class="cs-services">
+        <div class="cs-services-left" style="background:#2D6A4F;">
+          <h2>Profesyonel<br>Hizmetlerimiz</h2>
+          <p style="color: rgba(255,255,255,0.7);">En son teknoloji ekipmanlar ve çevreci deterjanlarla halılarınıza yeni hayat veriyoruz.</p>
+        </div>
+        <div class="cs-services-right">
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(149,213,36,0.12); color:#6FA01C;"><span class="material-symbols-outlined">local_laundry_service</span></div>
+            <div class="cs-si-info"><h3>Halı Yıkama</h3><p>Derin temizlik teknolojisi</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(149,213,36,0.12); color:#6FA01C;"><span class="material-symbols-outlined">weekend</span></div>
+            <div class="cs-si-info"><h3>Koltuk Yıkama</h3><p>Yerinde kuru temizleme</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(149,213,36,0.12); color:#6FA01C;"><span class="material-symbols-outlined">curtains</span></div>
+            <div class="cs-si-info"><h3>Perde Yıkama</h3><p>Hassas kumaş bakımı</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(149,213,36,0.12); color:#6FA01C;"><span class="material-symbols-outlined">dry_cleaning</span></div>
+            <div class="cs-si-info"><h3>Yorgan Yıkama</h3><p>Antibakteriyel işlem</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-cta-split">
+        <div class="cs-cta-left" style="background:#1B3C2E;">
+          <h2>Hemen Arayın, Ücretsiz Keşif</h2>
+          <p style="color: rgba(255,255,255,0.6);">Halılarınızı yerinden alıp tertemiz teslim ediyoruz.</p>
+        </div>
+        <div class="cs-cta-right" style="background:#95D524;">
+          <div class="cs-cta-phone">0312 999 00 00</div>
+        </div>
+      </div>
+      <div class="cs-floating">
+        <div class="cs-float-btn" style="background:#22C55E;"><span class="material-symbols-outlined">phone</span></div>
+        <div class="cs-float-btn" style="background:#25D366;"><span class="material-symbols-outlined">chat</span></div>
+        <div class="cs-float-btn" style="background:#2D6A4F;"><span class="material-symbols-outlined">arrow_upward</span></div>
+      </div>
+      <div class="cs-footer">
+        <span>© 2026 ÖzBulut Halı Yıkama. Tüm hakları saklıdır.</span>
+        <span>KVKK &nbsp;|&nbsp; Gizlilik Politikası</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PALETTE 3: Lavanta Lüks ===================== -->
+  <div class="palette-wrap">
+    <div class="section-title" style="color: #E0457B;">03 — Lavanta Lüks (Lavender Luxury)</div>
+    <div class="section-desc">Kraliyet moru + cesur magenta. Premium hizmet ve sofistike marka imajı. VIP temizlik firmaları için.</div>
+    <div class="color-chips">
+      <div class="color-chip"><div class="swatch" style="background:#5B2C87;"></div><div class="hex">#5B2C87</div><div class="label">Primary</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#8E5CC0;"></div><div class="hex">#8E5CC0</div><div class="label">Primary Light</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#E0457B;"></div><div class="hex">#E0457B</div><div class="label">Accent</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#B33562;"></div><div class="hex">#B33562</div><div class="label">Accent Dim</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#2E1548;"></div><div class="hex">#2E1548</div><div class="label">Dark</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#F5F0FF; border-color: rgba(0,0,0,0.1);"></div><div class="hex">#F5F0FF</div><div class="label">Surface</div></div>
+    </div>
+    <div class="demo">
+      <div class="cs-navbar" style="background:#fff;">
+        <div class="cs-logo" style="color:#5B2C87;">ÖzBulut Halı Yıkama</div>
+        <div class="cs-nav-mid">
+          <a href="#">Ana Sayfa</a><a href="#">Hizmetler</a><a href="#">Hakkımızda</a><a href="#">İletişim</a>
+        </div>
+        <div class="cs-nav-cta" style="background:#5B2C87;">Ücretsiz Teklif Al</div>
+      </div>
+      <div class="cs-hero">
+        <div class="cs-hero-left" style="background:#F5F0FF;">
+          <div class="cs-hero-tag" style="color:#E0457B;">Profesyonel Halı Yıkama</div>
+          <h1 style="color:#2E1548;">Halılarınız İçin<br>Kusursuz Temizlik</h1>
+          <div class="cs-hero-desc">Uzman ekibimiz ve özel ekipmanlarımızla halılarınızı fabrika çıkışı gibi tertemiz yapıyoruz.</div>
+          <div class="cs-hero-btns">
+            <div class="cs-btn" style="background:#E0457B; color:#fff;">Hemen Ara</div>
+            <div class="cs-btn cs-btn-outline">Fiyat Öğren</div>
+          </div>
+          <div class="cs-hero-metrics">
+            <div class="cs-metric"><div class="m-num" style="color:#5B2C87;">15K+</div><div class="m-label">Mutlu Müşteri</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#5B2C87;">4.9</div><div class="m-label">Google Puan</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#5B2C87;">12</div><div class="m-label">Yıllık Deneyim</div></div>
+          </div>
+        </div>
+        <div class="cs-hero-right" style="background: linear-gradient(135deg, #8E5CC0, #5B2C87);">
+          <div style="color:#fff; font-size:80px; opacity:0.15; font-weight:900;">CLEAN</div>
+          <div class="cs-hero-badge" style="background: rgba(224,69,123,0.2); color:#fff;">
+            <div class="cs-badge-num">%100</div>
+            <div class="cs-badge-text">Müşteri Memnuniyeti</div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-marquee" style="background:#2E1548;">
+        <div class="cs-marquee-inner">
+          <span style="color:#E0457B;">Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis ◆ Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis</span>
+        </div>
+      </div>
+      <div class="cs-services">
+        <div class="cs-services-left" style="background:#5B2C87;">
+          <h2>Profesyonel<br>Hizmetlerimiz</h2>
+          <p style="color: rgba(255,255,255,0.7);">En son teknoloji ekipmanlar ve çevreci deterjanlarla halılarınıza yeni hayat veriyoruz.</p>
+        </div>
+        <div class="cs-services-right">
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(224,69,123,0.12); color:#B33562;"><span class="material-symbols-outlined">local_laundry_service</span></div>
+            <div class="cs-si-info"><h3>Halı Yıkama</h3><p>Derin temizlik teknolojisi</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(224,69,123,0.12); color:#B33562;"><span class="material-symbols-outlined">weekend</span></div>
+            <div class="cs-si-info"><h3>Koltuk Yıkama</h3><p>Yerinde kuru temizleme</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(224,69,123,0.12); color:#B33562;"><span class="material-symbols-outlined">curtains</span></div>
+            <div class="cs-si-info"><h3>Perde Yıkama</h3><p>Hassas kumaş bakımı</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(224,69,123,0.12); color:#B33562;"><span class="material-symbols-outlined">dry_cleaning</span></div>
+            <div class="cs-si-info"><h3>Yorgan Yıkama</h3><p>Antibakteriyel işlem</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-cta-split">
+        <div class="cs-cta-left" style="background:#2E1548;">
+          <h2>Hemen Arayın, Ücretsiz Keşif</h2>
+          <p style="color: rgba(255,255,255,0.6);">Halılarınızı yerinden alıp tertemiz teslim ediyoruz.</p>
+        </div>
+        <div class="cs-cta-right" style="background:#E0457B;">
+          <div class="cs-cta-phone">0312 999 00 00</div>
+        </div>
+      </div>
+      <div class="cs-floating">
+        <div class="cs-float-btn" style="background:#22C55E;"><span class="material-symbols-outlined">phone</span></div>
+        <div class="cs-float-btn" style="background:#25D366;"><span class="material-symbols-outlined">chat</span></div>
+        <div class="cs-float-btn" style="background:#5B2C87;"><span class="material-symbols-outlined">arrow_upward</span></div>
+      </div>
+      <div class="cs-footer">
+        <span>© 2026 ÖzBulut Halı Yıkama. Tüm hakları saklıdır.</span>
+        <span>KVKK &nbsp;|&nbsp; Gizlilik Politikası</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PALETTE 4: Gümüş Çelik ===================== -->
+  <div class="palette-wrap">
+    <div class="section-title" style="color: #00B0FF;">04 — Gümüş Çelik (Silver Steel)</div>
+    <div class="section-desc">Kömür grisi + elektrik mavisi. Endüstriyel profesyonellik ve teknolojik modernlik. Kurumsal müşteriler için.</div>
+    <div class="color-chips">
+      <div class="color-chip"><div class="swatch" style="background:#37474F;"></div><div class="hex">#37474F</div><div class="label">Primary</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#607D8B;"></div><div class="hex">#607D8B</div><div class="label">Primary Light</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#00B0FF;"></div><div class="hex">#00B0FF</div><div class="label">Accent</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#0288D1;"></div><div class="hex">#0288D1</div><div class="label">Accent Dim</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#1A252B;"></div><div class="hex">#1A252B</div><div class="label">Dark</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#ECEFF1; border-color: rgba(0,0,0,0.1);"></div><div class="hex">#ECEFF1</div><div class="label">Surface</div></div>
+    </div>
+    <div class="demo">
+      <div class="cs-navbar" style="background:#fff;">
+        <div class="cs-logo" style="color:#37474F;">ÖzBulut Halı Yıkama</div>
+        <div class="cs-nav-mid">
+          <a href="#">Ana Sayfa</a><a href="#">Hizmetler</a><a href="#">Hakkımızda</a><a href="#">İletişim</a>
+        </div>
+        <div class="cs-nav-cta" style="background:#37474F;">Ücretsiz Teklif Al</div>
+      </div>
+      <div class="cs-hero">
+        <div class="cs-hero-left" style="background:#ECEFF1;">
+          <div class="cs-hero-tag" style="color:#00B0FF;">Profesyonel Halı Yıkama</div>
+          <h1 style="color:#1A252B;">Halılarınız İçin<br>Kusursuz Temizlik</h1>
+          <div class="cs-hero-desc">Uzman ekibimiz ve özel ekipmanlarımızla halılarınızı fabrika çıkışı gibi tertemiz yapıyoruz.</div>
+          <div class="cs-hero-btns">
+            <div class="cs-btn" style="background:#00B0FF; color:#fff;">Hemen Ara</div>
+            <div class="cs-btn cs-btn-outline">Fiyat Öğren</div>
+          </div>
+          <div class="cs-hero-metrics">
+            <div class="cs-metric"><div class="m-num" style="color:#37474F;">15K+</div><div class="m-label">Mutlu Müşteri</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#37474F;">4.9</div><div class="m-label">Google Puan</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#37474F;">12</div><div class="m-label">Yıllık Deneyim</div></div>
+          </div>
+        </div>
+        <div class="cs-hero-right" style="background: linear-gradient(135deg, #607D8B, #37474F);">
+          <div style="color:#fff; font-size:80px; opacity:0.15; font-weight:900;">CLEAN</div>
+          <div class="cs-hero-badge" style="background: rgba(0,176,255,0.2); color:#fff;">
+            <div class="cs-badge-num">%100</div>
+            <div class="cs-badge-text">Müşteri Memnuniyeti</div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-marquee" style="background:#1A252B;">
+        <div class="cs-marquee-inner">
+          <span style="color:#00B0FF;">Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis ◆ Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis</span>
+        </div>
+      </div>
+      <div class="cs-services">
+        <div class="cs-services-left" style="background:#37474F;">
+          <h2>Profesyonel<br>Hizmetlerimiz</h2>
+          <p style="color: rgba(255,255,255,0.7);">En son teknoloji ekipmanlar ve çevreci deterjanlarla halılarınıza yeni hayat veriyoruz.</p>
+        </div>
+        <div class="cs-services-right">
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(0,176,255,0.12); color:#0288D1;"><span class="material-symbols-outlined">local_laundry_service</span></div>
+            <div class="cs-si-info"><h3>Halı Yıkama</h3><p>Derin temizlik teknolojisi</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(0,176,255,0.12); color:#0288D1;"><span class="material-symbols-outlined">weekend</span></div>
+            <div class="cs-si-info"><h3>Koltuk Yıkama</h3><p>Yerinde kuru temizleme</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(0,176,255,0.12); color:#0288D1;"><span class="material-symbols-outlined">curtains</span></div>
+            <div class="cs-si-info"><h3>Perde Yıkama</h3><p>Hassas kumaş bakımı</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(0,176,255,0.12); color:#0288D1;"><span class="material-symbols-outlined">dry_cleaning</span></div>
+            <div class="cs-si-info"><h3>Yorgan Yıkama</h3><p>Antibakteriyel işlem</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-cta-split">
+        <div class="cs-cta-left" style="background:#1A252B;">
+          <h2>Hemen Arayın, Ücretsiz Keşif</h2>
+          <p style="color: rgba(255,255,255,0.6);">Halılarınızı yerinden alıp tertemiz teslim ediyoruz.</p>
+        </div>
+        <div class="cs-cta-right" style="background:#00B0FF;">
+          <div class="cs-cta-phone">0312 999 00 00</div>
+        </div>
+      </div>
+      <div class="cs-floating">
+        <div class="cs-float-btn" style="background:#22C55E;"><span class="material-symbols-outlined">phone</span></div>
+        <div class="cs-float-btn" style="background:#25D366;"><span class="material-symbols-outlined">chat</span></div>
+        <div class="cs-float-btn" style="background:#37474F;"><span class="material-symbols-outlined">arrow_upward</span></div>
+      </div>
+      <div class="cs-footer">
+        <span>© 2026 ÖzBulut Halı Yıkama. Tüm hakları saklıdır.</span>
+        <span>KVKK &nbsp;|&nbsp; Gizlilik Politikası</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PALETTE 5: Akdeniz Güneşi ===================== -->
+  <div class="palette-wrap">
+    <div class="section-title" style="color: #F59E0B;">05 — Akdeniz Güneşi (Mediterranean Sun)</div>
+    <div class="section-desc">Terracotta kahve + sıcak amber. Anadolu sıcaklığı ve el dokuma halı geleneği. Geleneksel halı uzmanlığı için.</div>
+    <div class="color-chips">
+      <div class="color-chip"><div class="swatch" style="background:#8B4513;"></div><div class="hex">#8B4513</div><div class="label">Primary</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#C67A3C;"></div><div class="hex">#C67A3C</div><div class="label">Primary Light</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#F59E0B;"></div><div class="hex">#F59E0B</div><div class="label">Accent</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#D97706;"></div><div class="hex">#D97706</div><div class="label">Accent Dim</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#3E1F09;"></div><div class="hex">#3E1F09</div><div class="label">Dark</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#FFF8EE; border-color: rgba(0,0,0,0.1);"></div><div class="hex">#FFF8EE</div><div class="label">Surface</div></div>
+    </div>
+    <div class="demo">
+      <div class="cs-navbar" style="background:#fff;">
+        <div class="cs-logo" style="color:#8B4513;">ÖzBulut Halı Yıkama</div>
+        <div class="cs-nav-mid">
+          <a href="#">Ana Sayfa</a><a href="#">Hizmetler</a><a href="#">Hakkımızda</a><a href="#">İletişim</a>
+        </div>
+        <div class="cs-nav-cta" style="background:#8B4513;">Ücretsiz Teklif Al</div>
+      </div>
+      <div class="cs-hero">
+        <div class="cs-hero-left" style="background:#FFF8EE;">
+          <div class="cs-hero-tag" style="color:#F59E0B;">Profesyonel Halı Yıkama</div>
+          <h1 style="color:#3E1F09;">Halılarınız İçin<br>Kusursuz Temizlik</h1>
+          <div class="cs-hero-desc">Uzman ekibimiz ve özel ekipmanlarımızla halılarınızı fabrika çıkışı gibi tertemiz yapıyoruz.</div>
+          <div class="cs-hero-btns">
+            <div class="cs-btn" style="background:#F59E0B; color:#fff;">Hemen Ara</div>
+            <div class="cs-btn cs-btn-outline">Fiyat Öğren</div>
+          </div>
+          <div class="cs-hero-metrics">
+            <div class="cs-metric"><div class="m-num" style="color:#8B4513;">15K+</div><div class="m-label">Mutlu Müşteri</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#8B4513;">4.9</div><div class="m-label">Google Puan</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#8B4513;">12</div><div class="m-label">Yıllık Deneyim</div></div>
+          </div>
+        </div>
+        <div class="cs-hero-right" style="background: linear-gradient(135deg, #C67A3C, #8B4513);">
+          <div style="color:#fff; font-size:80px; opacity:0.15; font-weight:900;">CLEAN</div>
+          <div class="cs-hero-badge" style="background: rgba(245,158,11,0.2); color:#fff;">
+            <div class="cs-badge-num">%100</div>
+            <div class="cs-badge-text">Müşteri Memnuniyeti</div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-marquee" style="background:#3E1F09;">
+        <div class="cs-marquee-inner">
+          <span style="color:#F59E0B;">Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis ◆ Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis</span>
+        </div>
+      </div>
+      <div class="cs-services">
+        <div class="cs-services-left" style="background:#8B4513;">
+          <h2>Profesyonel<br>Hizmetlerimiz</h2>
+          <p style="color: rgba(255,255,255,0.7);">En son teknoloji ekipmanlar ve çevreci deterjanlarla halılarınıza yeni hayat veriyoruz.</p>
+        </div>
+        <div class="cs-services-right">
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(245,158,11,0.12); color:#D97706;"><span class="material-symbols-outlined">local_laundry_service</span></div>
+            <div class="cs-si-info"><h3>Halı Yıkama</h3><p>Derin temizlik teknolojisi</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(245,158,11,0.12); color:#D97706;"><span class="material-symbols-outlined">weekend</span></div>
+            <div class="cs-si-info"><h3>Koltuk Yıkama</h3><p>Yerinde kuru temizleme</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(245,158,11,0.12); color:#D97706;"><span class="material-symbols-outlined">curtains</span></div>
+            <div class="cs-si-info"><h3>Perde Yıkama</h3><p>Hassas kumaş bakımı</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(245,158,11,0.12); color:#D97706;"><span class="material-symbols-outlined">dry_cleaning</span></div>
+            <div class="cs-si-info"><h3>Yorgan Yıkama</h3><p>Antibakteriyel işlem</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-cta-split">
+        <div class="cs-cta-left" style="background:#3E1F09;">
+          <h2>Hemen Arayın, Ücretsiz Keşif</h2>
+          <p style="color: rgba(255,255,255,0.6);">Halılarınızı yerinden alıp tertemiz teslim ediyoruz.</p>
+        </div>
+        <div class="cs-cta-right" style="background:#F59E0B;">
+          <div class="cs-cta-phone">0312 999 00 00</div>
+        </div>
+      </div>
+      <div class="cs-floating">
+        <div class="cs-float-btn" style="background:#22C55E;"><span class="material-symbols-outlined">phone</span></div>
+        <div class="cs-float-btn" style="background:#25D366;"><span class="material-symbols-outlined">chat</span></div>
+        <div class="cs-float-btn" style="background:#8B4513;"><span class="material-symbols-outlined">arrow_upward</span></div>
+      </div>
+      <div class="cs-footer">
+        <span>© 2026 ÖzBulut Halı Yıkama. Tüm hakları saklıdır.</span>
+        <span>KVKK &nbsp;|&nbsp; Gizlilik Politikası</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PALETTE 6: Kristal Berrak ===================== -->
+  <div class="palette-wrap">
+    <div class="section-title" style="color: #EF4444;">06 — Kristal Berrak (Crystal Clear)</div>
+    <div class="section-desc">Berrak mavi + temiz kırmızı. Netlik, güven ve aciliyet. Hızlı servis vurgulayan markalar için.</div>
+    <div class="color-chips">
+      <div class="color-chip"><div class="swatch" style="background:#0077B6;"></div><div class="hex">#0077B6</div><div class="label">Primary</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#48B5E4;"></div><div class="hex">#48B5E4</div><div class="label">Primary Light</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#EF4444;"></div><div class="hex">#EF4444</div><div class="label">Accent</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#C62828;"></div><div class="hex">#C62828</div><div class="label">Accent Dim</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#023047;"></div><div class="hex">#023047</div><div class="label">Dark</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#F0F9FF; border-color: rgba(0,0,0,0.1);"></div><div class="hex">#F0F9FF</div><div class="label">Surface</div></div>
+    </div>
+    <div class="demo">
+      <div class="cs-navbar" style="background:#fff;">
+        <div class="cs-logo" style="color:#0077B6;">ÖzBulut Halı Yıkama</div>
+        <div class="cs-nav-mid">
+          <a href="#">Ana Sayfa</a><a href="#">Hizmetler</a><a href="#">Hakkımızda</a><a href="#">İletişim</a>
+        </div>
+        <div class="cs-nav-cta" style="background:#0077B6;">Ücretsiz Teklif Al</div>
+      </div>
+      <div class="cs-hero">
+        <div class="cs-hero-left" style="background:#F0F9FF;">
+          <div class="cs-hero-tag" style="color:#EF4444;">Profesyonel Halı Yıkama</div>
+          <h1 style="color:#023047;">Halılarınız İçin<br>Kusursuz Temizlik</h1>
+          <div class="cs-hero-desc">Uzman ekibimiz ve özel ekipmanlarımızla halılarınızı fabrika çıkışı gibi tertemiz yapıyoruz.</div>
+          <div class="cs-hero-btns">
+            <div class="cs-btn" style="background:#EF4444; color:#fff;">Hemen Ara</div>
+            <div class="cs-btn cs-btn-outline">Fiyat Öğren</div>
+          </div>
+          <div class="cs-hero-metrics">
+            <div class="cs-metric"><div class="m-num" style="color:#0077B6;">15K+</div><div class="m-label">Mutlu Müşteri</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#0077B6;">4.9</div><div class="m-label">Google Puan</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#0077B6;">12</div><div class="m-label">Yıllık Deneyim</div></div>
+          </div>
+        </div>
+        <div class="cs-hero-right" style="background: linear-gradient(135deg, #48B5E4, #0077B6);">
+          <div style="color:#fff; font-size:80px; opacity:0.15; font-weight:900;">CLEAN</div>
+          <div class="cs-hero-badge" style="background: rgba(239,68,68,0.2); color:#fff;">
+            <div class="cs-badge-num">%100</div>
+            <div class="cs-badge-text">Müşteri Memnuniyeti</div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-marquee" style="background:#023047;">
+        <div class="cs-marquee-inner">
+          <span style="color:#EF4444;">Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis ◆ Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis</span>
+        </div>
+      </div>
+      <div class="cs-services">
+        <div class="cs-services-left" style="background:#0077B6;">
+          <h2>Profesyonel<br>Hizmetlerimiz</h2>
+          <p style="color: rgba(255,255,255,0.7);">En son teknoloji ekipmanlar ve çevreci deterjanlarla halılarınıza yeni hayat veriyoruz.</p>
+        </div>
+        <div class="cs-services-right">
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(239,68,68,0.12); color:#C62828;"><span class="material-symbols-outlined">local_laundry_service</span></div>
+            <div class="cs-si-info"><h3>Halı Yıkama</h3><p>Derin temizlik teknolojisi</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(239,68,68,0.12); color:#C62828;"><span class="material-symbols-outlined">weekend</span></div>
+            <div class="cs-si-info"><h3>Koltuk Yıkama</h3><p>Yerinde kuru temizleme</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(239,68,68,0.12); color:#C62828;"><span class="material-symbols-outlined">curtains</span></div>
+            <div class="cs-si-info"><h3>Perde Yıkama</h3><p>Hassas kumaş bakımı</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(239,68,68,0.12); color:#C62828;"><span class="material-symbols-outlined">dry_cleaning</span></div>
+            <div class="cs-si-info"><h3>Yorgan Yıkama</h3><p>Antibakteriyel işlem</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-cta-split">
+        <div class="cs-cta-left" style="background:#023047;">
+          <h2>Hemen Arayın, Ücretsiz Keşif</h2>
+          <p style="color: rgba(255,255,255,0.6);">Halılarınızı yerinden alıp tertemiz teslim ediyoruz.</p>
+        </div>
+        <div class="cs-cta-right" style="background:#EF4444;">
+          <div class="cs-cta-phone">0312 999 00 00</div>
+        </div>
+      </div>
+      <div class="cs-floating">
+        <div class="cs-float-btn" style="background:#22C55E;"><span class="material-symbols-outlined">phone</span></div>
+        <div class="cs-float-btn" style="background:#25D366;"><span class="material-symbols-outlined">chat</span></div>
+        <div class="cs-float-btn" style="background:#0077B6;"><span class="material-symbols-outlined">arrow_upward</span></div>
+      </div>
+      <div class="cs-footer">
+        <span>© 2026 ÖzBulut Halı Yıkama. Tüm hakları saklıdır.</span>
+        <span>KVKK &nbsp;|&nbsp; Gizlilik Politikası</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PALETTE 7: Zümrüt Zarafet ===================== -->
+  <div class="palette-wrap">
+    <div class="section-title" style="color: #F27D42;">07 — Zümrüt Zarafet (Emerald Elegance)</div>
+    <div class="section-desc">Derin zümrüt + sıcak mandalina. Doğal premium kalite. Çevreci lüks temizlik markası için.</div>
+    <div class="color-chips">
+      <div class="color-chip"><div class="swatch" style="background:#065F46;"></div><div class="hex">#065F46</div><div class="label">Primary</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#34A085;"></div><div class="hex">#34A085</div><div class="label">Primary Light</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#F27D42;"></div><div class="hex">#F27D42</div><div class="label">Accent</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#C45E2A;"></div><div class="hex">#C45E2A</div><div class="label">Accent Dim</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#022C22;"></div><div class="hex">#022C22</div><div class="label">Dark</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#ECFDF5; border-color: rgba(0,0,0,0.1);"></div><div class="hex">#ECFDF5</div><div class="label">Surface</div></div>
+    </div>
+    <div class="demo">
+      <div class="cs-navbar" style="background:#fff;">
+        <div class="cs-logo" style="color:#065F46;">ÖzBulut Halı Yıkama</div>
+        <div class="cs-nav-mid">
+          <a href="#">Ana Sayfa</a><a href="#">Hizmetler</a><a href="#">Hakkımızda</a><a href="#">İletişim</a>
+        </div>
+        <div class="cs-nav-cta" style="background:#065F46;">Ücretsiz Teklif Al</div>
+      </div>
+      <div class="cs-hero">
+        <div class="cs-hero-left" style="background:#ECFDF5;">
+          <div class="cs-hero-tag" style="color:#F27D42;">Profesyonel Halı Yıkama</div>
+          <h1 style="color:#022C22;">Halılarınız İçin<br>Kusursuz Temizlik</h1>
+          <div class="cs-hero-desc">Uzman ekibimiz ve özel ekipmanlarımızla halılarınızı fabrika çıkışı gibi tertemiz yapıyoruz.</div>
+          <div class="cs-hero-btns">
+            <div class="cs-btn" style="background:#F27D42; color:#fff;">Hemen Ara</div>
+            <div class="cs-btn cs-btn-outline">Fiyat Öğren</div>
+          </div>
+          <div class="cs-hero-metrics">
+            <div class="cs-metric"><div class="m-num" style="color:#065F46;">15K+</div><div class="m-label">Mutlu Müşteri</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#065F46;">4.9</div><div class="m-label">Google Puan</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#065F46;">12</div><div class="m-label">Yıllık Deneyim</div></div>
+          </div>
+        </div>
+        <div class="cs-hero-right" style="background: linear-gradient(135deg, #34A085, #065F46);">
+          <div style="color:#fff; font-size:80px; opacity:0.15; font-weight:900;">CLEAN</div>
+          <div class="cs-hero-badge" style="background: rgba(242,125,66,0.2); color:#fff;">
+            <div class="cs-badge-num">%100</div>
+            <div class="cs-badge-text">Müşteri Memnuniyeti</div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-marquee" style="background:#022C22;">
+        <div class="cs-marquee-inner">
+          <span style="color:#F27D42;">Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis ◆ Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis</span>
+        </div>
+      </div>
+      <div class="cs-services">
+        <div class="cs-services-left" style="background:#065F46;">
+          <h2>Profesyonel<br>Hizmetlerimiz</h2>
+          <p style="color: rgba(255,255,255,0.7);">En son teknoloji ekipmanlar ve çevreci deterjanlarla halılarınıza yeni hayat veriyoruz.</p>
+        </div>
+        <div class="cs-services-right">
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(242,125,66,0.12); color:#C45E2A;"><span class="material-symbols-outlined">local_laundry_service</span></div>
+            <div class="cs-si-info"><h3>Halı Yıkama</h3><p>Derin temizlik teknolojisi</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(242,125,66,0.12); color:#C45E2A;"><span class="material-symbols-outlined">weekend</span></div>
+            <div class="cs-si-info"><h3>Koltuk Yıkama</h3><p>Yerinde kuru temizleme</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(242,125,66,0.12); color:#C45E2A;"><span class="material-symbols-outlined">curtains</span></div>
+            <div class="cs-si-info"><h3>Perde Yıkama</h3><p>Hassas kumaş bakımı</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(242,125,66,0.12); color:#C45E2A;"><span class="material-symbols-outlined">dry_cleaning</span></div>
+            <div class="cs-si-info"><h3>Yorgan Yıkama</h3><p>Antibakteriyel işlem</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-cta-split">
+        <div class="cs-cta-left" style="background:#022C22;">
+          <h2>Hemen Arayın, Ücretsiz Keşif</h2>
+          <p style="color: rgba(255,255,255,0.6);">Halılarınızı yerinden alıp tertemiz teslim ediyoruz.</p>
+        </div>
+        <div class="cs-cta-right" style="background:#F27D42;">
+          <div class="cs-cta-phone">0312 999 00 00</div>
+        </div>
+      </div>
+      <div class="cs-floating">
+        <div class="cs-float-btn" style="background:#22C55E;"><span class="material-symbols-outlined">phone</span></div>
+        <div class="cs-float-btn" style="background:#25D366;"><span class="material-symbols-outlined">chat</span></div>
+        <div class="cs-float-btn" style="background:#065F46;"><span class="material-symbols-outlined">arrow_upward</span></div>
+      </div>
+      <div class="cs-footer">
+        <span>© 2026 ÖzBulut Halı Yıkama. Tüm hakları saklıdır.</span>
+        <span>KVKK &nbsp;|&nbsp; Gizlilik Politikası</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PALETTE 8: Gece Mavisi ===================== -->
+  <div class="palette-wrap">
+    <div class="section-title" style="color: #10B981;">08 — Gece Mavisi (Midnight Blue)</div>
+    <div class="section-desc">Çelik indigo + zümrüt yeşil. Derinlik ve yenilik. Teknoloji odaklı modern temizlik firmaları için.</div>
+    <div class="color-chips">
+      <div class="color-chip"><div class="swatch" style="background:#1E3A5F;"></div><div class="hex">#1E3A5F</div><div class="label">Primary</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#3B6FA0;"></div><div class="hex">#3B6FA0</div><div class="label">Primary Light</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#10B981;"></div><div class="hex">#10B981</div><div class="label">Accent</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#059669;"></div><div class="hex">#059669</div><div class="label">Accent Dim</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#0F1F33;"></div><div class="hex">#0F1F33</div><div class="label">Dark</div></div>
+      <div class="color-chip"><div class="swatch" style="background:#F1F5F9; border-color: rgba(0,0,0,0.1);"></div><div class="hex">#F1F5F9</div><div class="label">Surface</div></div>
+    </div>
+    <div class="demo">
+      <div class="cs-navbar" style="background:#fff;">
+        <div class="cs-logo" style="color:#1E3A5F;">ÖzBulut Halı Yıkama</div>
+        <div class="cs-nav-mid">
+          <a href="#">Ana Sayfa</a><a href="#">Hizmetler</a><a href="#">Hakkımızda</a><a href="#">İletişim</a>
+        </div>
+        <div class="cs-nav-cta" style="background:#1E3A5F;">Ücretsiz Teklif Al</div>
+      </div>
+      <div class="cs-hero">
+        <div class="cs-hero-left" style="background:#F1F5F9;">
+          <div class="cs-hero-tag" style="color:#10B981;">Profesyonel Halı Yıkama</div>
+          <h1 style="color:#0F1F33;">Halılarınız İçin<br>Kusursuz Temizlik</h1>
+          <div class="cs-hero-desc">Uzman ekibimiz ve özel ekipmanlarımızla halılarınızı fabrika çıkışı gibi tertemiz yapıyoruz.</div>
+          <div class="cs-hero-btns">
+            <div class="cs-btn" style="background:#10B981; color:#fff;">Hemen Ara</div>
+            <div class="cs-btn cs-btn-outline">Fiyat Öğren</div>
+          </div>
+          <div class="cs-hero-metrics">
+            <div class="cs-metric"><div class="m-num" style="color:#1E3A5F;">15K+</div><div class="m-label">Mutlu Müşteri</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#1E3A5F;">4.9</div><div class="m-label">Google Puan</div></div>
+            <div class="cs-metric"><div class="m-num" style="color:#1E3A5F;">12</div><div class="m-label">Yıllık Deneyim</div></div>
+          </div>
+        </div>
+        <div class="cs-hero-right" style="background: linear-gradient(135deg, #3B6FA0, #1E3A5F);">
+          <div style="color:#fff; font-size:80px; opacity:0.15; font-weight:900;">CLEAN</div>
+          <div class="cs-hero-badge" style="background: rgba(16,185,129,0.2); color:#fff;">
+            <div class="cs-badge-num">%100</div>
+            <div class="cs-badge-text">Müşteri Memnuniyeti</div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-marquee" style="background:#0F1F33;">
+        <div class="cs-marquee-inner">
+          <span style="color:#10B981;">Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis ◆ Halı Yıkama ◆ Koltuk Yıkama ◆ Perde Yıkama ◆ Yorgan Yıkama ◆ Leke Çıkarma ◆ Ücretsiz Servis</span>
+        </div>
+      </div>
+      <div class="cs-services">
+        <div class="cs-services-left" style="background:#1E3A5F;">
+          <h2>Profesyonel<br>Hizmetlerimiz</h2>
+          <p style="color: rgba(255,255,255,0.7);">En son teknoloji ekipmanlar ve çevreci deterjanlarla halılarınıza yeni hayat veriyoruz.</p>
+        </div>
+        <div class="cs-services-right">
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(16,185,129,0.12); color:#059669;"><span class="material-symbols-outlined">local_laundry_service</span></div>
+            <div class="cs-si-info"><h3>Halı Yıkama</h3><p>Derin temizlik teknolojisi</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(16,185,129,0.12); color:#059669;"><span class="material-symbols-outlined">weekend</span></div>
+            <div class="cs-si-info"><h3>Koltuk Yıkama</h3><p>Yerinde kuru temizleme</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(16,185,129,0.12); color:#059669;"><span class="material-symbols-outlined">curtains</span></div>
+            <div class="cs-si-info"><h3>Perde Yıkama</h3><p>Hassas kumaş bakımı</p></div>
+          </div>
+          <div class="cs-service-item">
+            <div class="cs-si-icon" style="background:rgba(16,185,129,0.12); color:#059669;"><span class="material-symbols-outlined">dry_cleaning</span></div>
+            <div class="cs-si-info"><h3>Yorgan Yıkama</h3><p>Antibakteriyel işlem</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-cta-split">
+        <div class="cs-cta-left" style="background:#0F1F33;">
+          <h2>Hemen Arayın, Ücretsiz Keşif</h2>
+          <p style="color: rgba(255,255,255,0.6);">Halılarınızı yerinden alıp tertemiz teslim ediyoruz.</p>
+        </div>
+        <div class="cs-cta-right" style="background:#10B981;">
+          <div class="cs-cta-phone">0312 999 00 00</div>
+        </div>
+      </div>
+      <div class="cs-floating">
+        <div class="cs-float-btn" style="background:#22C55E;"><span class="material-symbols-outlined">phone</span></div>
+        <div class="cs-float-btn" style="background:#25D366;"><span class="material-symbols-outlined">chat</span></div>
+        <div class="cs-float-btn" style="background:#1E3A5F;"><span class="material-symbols-outlined">arrow_upward</span></div>
+      </div>
+      <div class="cs-footer">
+        <span>© 2026 ÖzBulut Halı Yıkama. Tüm hakları saklıdır.</span>
+        <span>KVKK &nbsp;|&nbsp; Gizlilik Politikası</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
